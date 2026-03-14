@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{EPISODE_TITLE}} — 播客速览</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 11pt;
+      line-height: 1.9;
+      color: #1a1a2e;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 48px 40px; }
+
+    /* ========== Header ========== */
+    .episode-header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid #e8e8e8;
+      margin-bottom: 32px;
+    }
+
+    .podcast-name {
+      font-size: 0.85em;
+      color: #6c63ff;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.7em;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #111;
+      margin-bottom: 14px;
+    }
+
+    .episode-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85em;
+      color: #666;
+    }
+
+    .meta-item { display: flex; align-items: center; gap: 4px; }
+    .meta-item .icon { font-style: normal; }
+
+    /* ========== Typography ========== */
+    h2 {
+      font-size: 1.25em;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #6c63ff;
+    }
+
+    h3 {
+      font-size: 1.05em;
+      font-weight: 700;
+      color: #333;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    p { margin-bottom: 12px; text-align: justify; }
+    ul, ol { margin: 10px 0 10px 1.5em; }
+    li { margin-bottom: 6px; }
+
+    /* ========== TLDR ========== */
+    .tldr-box {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border-left: 4px solid #6c63ff;
+      padding: 16px 20px;
+      margin: 24px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .tldr-box .label {
+      font-weight: 700;
+      font-size: 0.8em;
+      letter-spacing: 0.1em;
+      color: #6c63ff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tldr-box p { margin: 0; font-size: 1.05em; line-height: 1.7; }
+
+    /* ========== Topic Card ========== */
+    .topic-card {
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 12px 0;
+    }
+
+    .topic-card h3 {
+      margin-top: 0;
+      color: #1a1a2e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-card .time-badge {
+      font-size: 0.75em;
+      font-weight: 500;
+      color: #6c63ff;
+      background: #ede9fe;
+      padding: 2px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .topic-card p { color: #444; font-size: 0.95em; margin-bottom: 6px; }
+    .topic-card ul { margin-left: 1.2em; color: #555; font-size: 0.92em; }
+
+    /* ========== Quote ========== */
+    .quote-block {
+      position: relative;
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 14px 20px;
+      margin: 12px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .quote-block .quote-text {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.0em;
+      line-height: 1.8;
+      color: #333;
+      font-style: italic;
+    }
+
+    .quote-block .quote-meta {
+      font-size: 0.8em;
+      color: #888;
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    /* ========== Highlight ========== */
+    .highlight-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px dashed #e8e8e8;
+    }
+
+    .highlight-item:last-child { border-bottom: none; }
+
+    .highlight-time {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 0.9em;
+      color: #6c63ff;
+      background: #f5f3ff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      height: fit-content;
+      white-space: nowrap;
+    }
+
+    .highlight-desc { font-size: 0.95em; color: #444; }
+
+    /* ========== Takeaway ========== */
+    .takeaway-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 28px 0;
+      text-align: center;
+    }
+
+    .takeaway-box .label {
+      font-weight: 700;
+      font-size: 0.8em;
+      color: #16a34a;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .takeaway-box p { margin: 0; font-size: 1.05em; font-weight: 500; }
+
+    /* ========== Info Card ========== */
+    .info-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-top: 36px;
+    }
+
+    .info-card h2 { border-bottom: none; margin-top: 0; margin-bottom: 12px; font-size: 1.05em; }
+
+    .info-card table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.9em; }
+    .info-card th { border: none; border-bottom: 1px solid #eee; padding: 6px 12px; width: 90px; color: #888; font-weight: 500; font-size: 0.85em; text-align: left; vertical-align: top; background: none; }
+    .info-card td { border: none; border-bottom: 1px solid #eee; padding: 6px 12px; }
+    .info-card a { color: #6c63ff; text-decoration: none; }
+    .info-card a:hover { text-decoration: underline; }
+
+    /* ========== Footer ========== */
+    .footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid #e8e8e8;
+      font-size: 0.78em;
+      color: #aaa;
+      text-align: center;
+    }
+
+    /* ========== Print ========== */
+    @media print {
+      body { font-size: 10.5pt; }
+      .container { padding: 0; max-width: 100%; }
+      h2 { page-break-after: avoid; }
+      .topic-card, .quote-block, .info-card { page-break-inside: avoid; }
+    }
+    @page { size: A4; margin: 20mm; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="episode-header">
+      <div class="podcast-name">{{PODCAST_NAME}}</div>
+      <h1>{{EPISODE_TITLE}}</h1>
+      <div class="episode-meta">
+        <span class="meta-item"><em class="icon">&#128100;</em> {{HOSTS}}</span>
+        <span class="meta-item"><em class="icon">&#9201;</em> {{DURATION}}</span>
+        <span class="meta-item"><em class="icon">&#128197;</em> {{PUB_DATE}}</span>
+        <span class="meta-item"><em class="icon">&#9654;</em> {{PLAY_COUNT}} 次播放</span>
+      </div>
+    </div>
+
+    <!-- TLDR -->
+    <div class="tldr-box">
+      <span class="label">TLDR / 一句话概括</span>
+      <p>{{TLDR_CONTENT}}</p>
+    </div>
+
+    <!-- TOPIC OUTLINE -->
+    <h2>主题大纲</h2>
+    <!-- Repeat .topic-card for each topic -->
+    <div class="topic-card">
+      <h3>{{TOPIC_TITLE}} <span class="time-badge">{{TIME_RANGE}}</span></h3>
+      <p>{{TOPIC_SUMMARY}}</p>
+      <ul>
+        <li>{{KEY_POINT_1}}</li>
+        <li>{{KEY_POINT_2}}</li>
+      </ul>
+    </div>
+
+    <!-- QUOTES -->
+    <h2>金句摘录</h2>
+    <!-- Repeat .quote-block for each quote -->
+    <div class="quote-block">
+      <div class="quote-text">{{QUOTE_TEXT}}</div>
+      <div class="quote-meta">—— {{SPEAKER}} · {{APPROX_TIME}}</div>
+    </div>
+
+    <!-- HIGHLIGHTS -->
+    <h2>高光片段推荐</h2>
+    <!-- Repeat .highlight-item for each highlight -->
+    <div class="highlight-item">
+      <span class="highlight-time">{{TIME_RANGE}}</span>
+      <span class="highlight-desc">{{HIGHLIGHT_REASON}}</span>
+    </div>
+
+    <!-- TAKEAWAY -->
+    <div class="takeaway-box">
+      <div class="label">ONE-LINE TAKEAWAY</div>
+      <p>{{FINAL_TAKEAWAY}}</p>
+    </div>
+
+    <!-- INFO CARD -->
+    <div class="info-card">
+      <h2>节目信息</h2>
+      <table>
+        <tr><th>播客</th><td>{{PODCAST_NAME}}</td></tr>
+        <tr><th>节目</th><td>{{EPISODE_TITLE}}</td></tr>
+        <tr><th>主播</th><td>{{HOSTS}}</td></tr>
+        <tr><th>时长</th><td>{{DURATION}}</td></tr>
+        <tr><th>发布日期</th><td>{{PUB_DATE}}</td></tr>
+        <tr><th>原文链接</th><td><a href="{{SOURCE_URL}}">{{SOURCE_URL}}</a></td></tr>
+      </table>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      Podcast Digest Skill 自动生成 · {{GENERATION_DATE}}
+    </div>
+
+  </div>
+</body>
+</html>
